@@ -1,4 +1,11 @@
 class Api::V1::ImpressionsController < ApplicationController
+
+  def index
+    @impressions = Impression.all
+
+    render json: @impressions
+  end
+
   def create  
     impression = Impression.new(impression_params)
 
